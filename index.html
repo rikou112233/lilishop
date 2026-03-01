@@ -3,117 +3,380 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ayoub Labrak Shop – Premium car accessories and detailing products. Shop now for high-quality gear and expert tips via Instagram.">
-    <meta property="og:title" content="Ayoub Labrak Shop" />
-    <meta property="og:description" content="Premium car accessories and detailing products. Follow us on Instagram for more." />
-    <meta property="og:image" content="assets/images/og-image.png" />
-    <meta property="og:type" content="website" />
-    <title>Ayoub Labrak shob - Home</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script defer src="assets/js/script.js"></script>
+    <title>Ayoub Accessories - E-Commerce Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f7f7;
+            color: #333;
+        }
+
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            font-size: 24px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-count {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-error {
+            color: #ff6b6b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-actions button {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .cart-table th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .cart-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-table .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-table button {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+
+        .cart-summary {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .summary-row.total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            border-top: 2px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .checkout-section {
+            margin-top: 30px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .method-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .method-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .method-btn.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-table {
+                font-size: 14px;
+            }
+
+            .cart-table th,
+            .cart-table td {
+                padding: 10px;
+            }
+
+            .header-right {
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar" aria-label="Main navigation">
-        <div class="logo">Ayoub Labrak shop</div>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="guides.html">How-To Guides</a></li>
-        </ul>
-        <div class="cart" aria-label="Shopping cart">🛒<span>0</span></div>
-        <div class="hamburger">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
-    </nav>
-    <div class="mobile-menu">
-        <div class="close-menu" aria-label="Close menu">✖</div>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="accessories.html">Accessories</a></li>
-            <li><a href="guides.html">How-To Guides</a></li>
-        </ul>
-    </div>
-
-    <!-- Cart Modal -->
-    <div id="cart-modal">
-        <div class="cart-modal-header">
-            <h2>Your Cart</h2>
-            <button class="close-cart">✕</button>
-        </div>
-        <div id="cart-items"></div>
-        <div class="cart-modal-footer">
-            <a href="guides.html" class="btn primary">Continue to Guides</a>
-        </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home" role="banner">
-        <div class="floating-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
-        <div class="floating-icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
-        <div class="floating-icon"><i class="fas fa-sparkles" aria-hidden="true"></i></div>
-        <div class="content">
-            <h1>welcom to ayoub website</h1>
-            <p>Ayoub Labrak Shop Accessoire is an online store specializing in stylish and trendy accessories.
-                 We offer a wide range of products to suit every taste, from bags and watches to jewelry and everyday accessories. Our goal is to help customers find unique pieces that reflect their personal style, with the best quality and the latest fashion trends, 
-                all through an easy and fast shopping experience..</p>
-            <div class="btn-group">
-                <button class="btn primary" onclick="window.location.href='shop.html'">Shop Now</button>
-                <button class="btn secondary" onclick="window.location.href='accessories.html'">Learn More</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="features" role="main">
-        <div class="box">
-            <i class="fas fa-gem" aria-hidden="true"></i>
-            <h3>accessoire rikou</h3>
-            <p>.At Ayoub Labrak Shop Accessoire,
-                 we offer a wide range of accessories to suit every taste.
-                 From elegant watches to trendy bags and unique jewelry,
-                 each piece adds a special touch to your daily style..</p>
-        </div>
-        <div class="box">
-            <i class="fas fa-flask" aria-hidden="true"></i>
-            <h3>accessoire rikou</h3>
-            <p>We focus on quality and modern fashion,
-                 ensuring every product is both durable and stylish.
-                 Whether you are looking for accessories for work,
-                  special occasions, or everyday use,
-                 we have everything you need..</p>
-        </div>
-        <div class="box">
-            <i class="fas fa-tint" aria-hidden="true"></i>
-            <h3>accessoire rikou</h3>
-            <p>Shopping with us is easy and fast. With Ayoub Labrak Shop Accessoire, you can browse
-                , choose,
-                 and order your favorite products with just a click,
-                 supported by quick delivery and continuous customer support to guarantee your satisfaction.</p>
-        </div>
-    </section>
-
-    <!-- Footer & utilities -->
-    <footer>
-        <div class="footer-content">
-            <div class="social">
-                <!-- social icons will be injected via JS -->
-            </div>
-            <div class="newsletter">
-                <input type="email" placeholder="Subscribe to newsletter">
-                <button>Subscribe</button>
-            </div>
-            <p>&copy; 2026 Ayoub Labrak Shop. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- scroll-to-top button -->
-    <button id="scrollTop">↑</button>
-
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
 </body>
 </html>
-
-   
