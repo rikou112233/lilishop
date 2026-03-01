@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Follow Ayoub Labrak Shop on Instagram for step-by-step how‑to guides and product highlights. Stay connected!">
+    <meta property="og:title" content="Ayoub Labrak Shop - Instagram" />
+    <meta property="og:description" content="Click through to our Instagram for styling inspiration and tutorials." />
+    <meta property="og:image" content="assets/images/og-instagram.png" />
+    <meta property="og:type" content="website" />
+    <title>ayoub labrak shop - How-To Guides</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script defer src="assets/js/script.js"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="logo">ayoub labrak shop</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="accessories.html">Accessories</a></li>
+            <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+        <div class="cart" aria-label="Shopping cart">🛒<span>0</span></div>
+        <div class="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <div class="close-menu" aria-label="Close menu">✖</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="accessories.html">Accessories</a></li>
+            <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal">
+        <div class="cart-modal-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+    </div>
+
+    <section class="guides">
+        <h2>Follow Us on Instagram</h2>
+        <p class="guides-intro">Click the button below to go to our Instagram account.</p>
+
+        <div class="social-cta" style="text-align:center; margin-top:2rem; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+            <a id="instagram-link" class="btn primary" href="https://www.instagram.com/ayoub_labrak/?__pwa=1#" target="_blank" aria-label="Open our Instagram profile"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
+            <a id="whatsapp-link" class="btn secondary" href="https://wa.me/52809819" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            <a id="facebook-link" class="btn secondary" href="https://www.facebook.com/ayoub.labrak" target="_blank" aria-label="Visit our Facebook page"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a>
+            <a id="email-link" class="btn secondary" href="ayoubay1999826yzizh@gmail.com" aria-label="Send us an email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social"></div>
+            <div class="newsletter">
+                <input type="email" placeholder="Subscribe to newsletter">
+                <button>Subscribe</button>
+            </div>
+            <p>&copy; 2026 ayoub labrak shob. All rights reserved.</p>
+        </div>
+    </footer>
+    <button id="scrollTop">↑</button>
+    <script>
+        (function(){
+            const instagramUrl = 'https://www.instagram.com/ayoub_labrak/?__pwa=1#';
+            const whatsappUrl = 'https://wa.me/52809819';
+            try {
+                const stored = JSON.parse(localStorage.getItem('socialLinks') || '{}');
+                stored.instagram = instagramUrl;
+                stored.whatsapp = whatsappUrl;
+                localStorage.setItem('socialLinks', JSON.stringify(stored));
+            } catch (e) {}
+            const igLink = document.getElementById('instagram-link');
+            const waLink = document.getElementById('whatsapp-link');
+            const igInput = document.getElementById('instagram-input');
+            const waInput = document.getElementById('whatsapp-input');
+            if (igLink) igLink.href = instagramUrl;
+            if (waLink) waLink.href = whatsappUrl;
+            if (igInput) igInput.value = instagramUrl;
+            if (waInput) waInput.value = whatsappUrl;
+        })();
+    </script>
+    
+</body>
+</html>
